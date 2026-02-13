@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Priyanka 💖</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+
+body{
+font-family:'Comic Sans MS',cursive;
+background:linear-gradient(-45deg,#ff9ecb,#ff69b4,#ff1493,#ff85c1);
+background-size:400% 400%;
+animation:gradient 10s ease infinite;
+color:white;
+text-align:center;
+overflow-x:hidden;
+cursor:url('data:image/svg+xml;utf8,<svg fill="pink" height="32" width="32" xmlns="http://www.w3.org/2000/svg"><text y="20" font-size="20">💖</text></svg>') 16 16, auto;
+}
+
+@keyframes gradient{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+h1,h2{
+text-shadow:0 0 10px white,0 0 20px pink,0 0 40px hotpink;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 30px white,0 0 60px hotpink;}
+}
+
+button{
+padding:14px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+margin:10px;
+cursor:pointer;
+background:#ff1493;
+color:white;
+box-shadow:0 0 20px white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff69b4;
+}
+
+.section{padding:20px;margin-top:15vh;}
+.hidden{display:none;}
+
+.card{
+background:#ffc0cb;
+color:#8b004f;
+width:90%;
+max-width:600px;
+margin:20px auto;
+padding:30px;
+border-radius:25px;
+box-shadow:0 0 40px white;
+text-align:left;
+line-height:1.7;
+}
+
+img{
+width:70%;
+max-width:250px;
+border-radius:20px;
+box-shadow:0 0 30px white;
+margin:15px;
+}
+
+.heart,.confetti,.firework{
+position:fixed;
+font-size:20px;
+pointer-events:none;
+}
+
+.countdown{
+margin-top:20px;
+font-size:20px;
+}
+
+.slider{
+width:90%;
+max-width:300px;
+margin:20px auto;
+overflow:hidden;
+border-radius:20px;
+box-shadow:0 0 30px white;
+}
+
+.slider img{
+width:100%;
+display:none;
+}
+
+.final{
+font-size:24px;
+padding:30px;
+background:#ff69b4;
+border-radius:30px;
+box-shadow:0 0 40px white;
+margin:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<div class="section" id="main">
+<h1>Will you be my Valentine, Priyanka? 💖</h1>
+<div id="prompt"></div>
+<button onclick="yes()">Yes 💕</button>
+<button id="noBtn" onclick="no()">No 💔</button>
+
+<div class="countdown" id="countdown"></div>
+</div>
+
+<div class="section hidden" id="afterYes">
+<img src="kitty.png">
+<h2>My Babe Priyanka 💌</h2>
+
+<div class="slider">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+</div>
+
+<button onclick="openLetter()">Open Letter 💌</button>
+</div>
+
+<div class="section hidden" id="letterSection">
+<div class="card">
+<p id="typewriter"></p>
+</div>
+<button onclick="done()">Done Reading 💕</button>
+</div>
+
+<div class="section hidden" id="finalSection">
+<div class="final">
+💖✨🌸💞💗💓💕🌷✨💖  
+My baby I am sooo glad that you are in my life.  
+You have no idea how much I care about you.  
+I really love you sooo sooo much 💕💕💕  
+✨💗🌸💞💖💕🌷✨
+</div>
+</div>
+
+<script>
+
+/* Autoplay music */
+window.addEventListener("click",()=>{music.play();},{once:true});
+
+/* Floating hearts */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.top="-20px";
+h.style.animation="fall 5s linear";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},300);
+
+/* Confetti */
+function confetti(){
+for(let i=0;i<50;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.innerHTML="💗";
+c.style.left=Math.random()*100+"vw";
+c.style.top=Math.random()*100+"vh";
+c.style.fontSize=Math.random()*20+"px";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),2000);
+}
+}
+
+/* Fireworks */
+function fireworks(){
+for(let i=0;i<30;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.innerHTML="✨";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+f.style.fontSize="30px";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1500);
+}
+}
+
+/* No button logic */
+let count=0;
+let prompts=["Are you sure? 🥺","Really? 😢","Think again 💕","Don't break my heart 💔","Last chance 😭"];
+function no(){
+if(count<5){
+prompt.innerText=prompts[count];
+count++;
+}
+if(count>=5){
+noBtn.style.display="none";
+prompt.innerText="Only YES allowed 😌💖";
+}
+}
+
+/* Yes click */
+function yes(){
+main.classList.add("hidden");
+afterYes.classList.remove("hidden");
+confetti();
+fireworks();
+}
+
+/* Typewriter */
+let text=`My dearest Priyanka, Happy Valentine’s Day, my love. Sometimes I still can’t believe how everything started. We first met on 26th January, and by 29th January I had already fallen for you and asked you to be mine. I know it was fast… but when feelings are real, they don’t wait. From the very beginning, something about you just felt right. Even though we are in a long-distance relationship — me in Delhi and you in Rajasthan — my heart feels closest to you. Distance has never reduced what I feel for you. If anything, it has made me realize how deeply I care about you. I love it when you randomly send me your photos. You have no idea how happy that makes me. And your voice… I can’t even explain what it does to me. Sometimes I just wait, hoping you’ll send a voice note. Those sweet random voice messages mean so much to me. When we talk on calls, those moments become the best part of my day. Hearing you talk — I love it sooooo much. I love how you share your life with me — your random stories, your daily experiences, your memories. I could listen to you forever. And when you share your problems with me, it makes me feel trusted and important. I know I’m not perfect at comforting you or saying the right things, but I promise I always try my best because you matter to me more than anything. You are honestly the cutest person I know. And yes, being two years older than me just makes you even more special — my “mommy material” in the sweetest way possible. I admire your maturity, your heart, and the way you care. I love you so much, Priyanka. Not just for today, not just for Valentine’s Day — but for the future we dream about. The future where I get a job, and we turn all these plans into reality. I truly want to marry you one day and build a life together. Thank you for being mine. Thank you for loving me. Thank you for choosing me. Forever yours. ❤️`;
+
+let i=0;
+function openLetter(){
+afterYes.classList.add("hidden");
+letterSection.classList.remove("hidden");
+type();
+}
+
+function type(){
+if(i<text.length){
+typewriter.innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,30);
+}
+}
+
+function done(){
+letterSection.classList.add("hidden");
+finalSection.classList.remove("hidden");
+confetti();
+fireworks();
+}
+
+/* Countdown to Feb 14 */
+function updateCountdown(){
+let now=new Date();
+let next=new Date(now.getFullYear(),1,14);
+if(now>next) next.setFullYear(now.getFullYear()+1);
+let diff=next-now;
+let days=Math.floor(diff/(1000*60*60*24));
+countdown.innerText="Countdown to next Valentine: "+days+" days 💕";
+}
+setInterval(updateCountdown,1000);
+
+/* Slider */
+let slideIndex=0;
+setInterval(()=>{
+let slides=document.querySelectorAll(".slider img");
+slides.forEach(s=>s.style.display="none");
+slideIndex++;
+if(slideIndex>slides.length) slideIndex=1;
+slides[slideIndex-1].style.display="block";
+},2000);
+
+</script>
+
+</body>
+</html>
